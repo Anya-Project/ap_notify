@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap');
+
+html, body {
+    background-color: transparent !important;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+#notification-container {
+    position: fixed;
+    top: 15vh; /* Sedikit lebih tinggi */
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.notification {
+    min-width: 280px; /* Dibuat lebih kecil agar ringkas */
+    max-width: 300px;
+    margin-top: 10px; /* Spasi antar notif sedikit dikurangi */
+    border-radius: 16px; /* Lebih bulat seperti iOS */
+    color: #f0f0f0;
+    background-color: rgba(28, 28, 30, 0.92); /* Sedikit lebih gelap dan pekat */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    /* Dihapus border-left untuk tampilan lebih clean */
+    padding: 12px; /* Padding disesuaikan */
+    position: relative;
+    overflow: hidden;
+    transform: translateX(110%);
+    opacity: 0;
+    transition: margin-top 0.3s ease, transform 0.4s ease-out, opacity 0.4s ease-out;
+}
+
+.notification.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Header untuk Ikon + Judul */
+.notif-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px; /* Spasi antara header dan pesan */
+}
+
+/* Body untuk Pesan */
+.notif-body {
+    padding-left: 26px; /* Indentasi agar sejajar dengan teks judul */
+}
+
+/* Animasi Staggered (diterapkan ke header dan body) */
+.notif-header, .notif-body {
+    opacity: 0;
+}
+.notification.show .notif-header,
+.notification.show .notif-body {
+    animation: contentFadeIn 0.5s ease-out forwards;
+}
+.notification.show .notif-body {
+    animation-delay: 0.1s;
+}
+
+/* Penyesuaian Style Ikon, Judul, dan Pesan */
+.notif-icon {
+    font-size: 15px; /* Ikon dibuat lebih kecil */
+    margin-right: 6px; /* Jarak ke judul diperkecil */
+    width: 20px;
+    text-align: center;
+    text-shadow: none; /* Dihapus shadow untuk tampilan flat */
+    opacity: 0.8; /* Ikon sedikit lebih redup */
+}
+
+.notif-title {
+    font-weight: 500;
+    font-size: 14px;
+    /* Dihapus text-transform dan letter-spacing untuk gaya iOS */
+}
+
+.notif-message {
+    font-weight: 400; /* Dibuat sedikit lebih tebal agar mudah dibaca */
+    font-size: 13px;
+    opacity: 0.8; /* Dibuat sedikit lebih redup dari judul */
+    line-height: 1.4; /* Jarak antar baris jika pesan panjang */
+}
+
+.notif-tag {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background-color: rgba(255, 255, 255, 0.1); /* Latar belakang abu-abu transparan yang sangat subtil */
+    color: #A0A0B0; /* Warna teks abu-abu terang */
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 5px;
+    letter-spacing: 0.5px;
+}
+
+.progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    animation: shrink linear;
+}
+
+.notif-counter {
+    font-size: 12px;
+    font-weight: 500;
+    color: #A0A0B0;
+    margin-left: 8px;
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 1px 5px;
+    border-radius: 5px;
+}
+
+/* === PALET WARNA VIBRANT & MODERN === */
+.notification.success .notif-icon, .notification.success .notif-title { color: #10B981; }
+.notification.success .progress-bar { background: linear-gradient(to right, #10B981, #34D399); }
+.notification.success { --accent-color: #10B981; }
+
+.notification.error .notif-icon, .notification.error .notif-title { color: #EF4444; }
+.notification.error .progress-bar { background: linear-gradient(to right, #EF4444, #F87171); }
+.notification.error { --accent-color: #EF4444; }
+
+.notification.info .notif-icon, .notification.info .notif-title { color: #6366F1; }
+.notification.info .progress-bar { background: linear-gradient(to right, #6366F1, #818CF8); }
+.notification.info { --accent-color: #6366F1; }
+
+.notification.warning .notif-icon, .notification.warning .notif-title { color: #F59E0B; }
+.notification.warning .progress-bar { background: linear-gradient(to right, #F59E0B, #FBBF24); }
+.notification.warning { --accent-color: #F59E0B; }
+
+/* === KEYFRAMES === */
+@keyframes shrink { from { width: 100%; } to { width: 0%; } }
+@keyframes contentFadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* === PROGRESS BAR MODULE (VERSI 2.0 - DIPOLES) === */
+
+#progress-bar-container {
+    position: fixed;
+    bottom: 10vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 350px; /* Dibuat sedikit lebih lebar */
+    display: none;
+    
+    /* Animasi denyut (pulse) yang halus */
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.action-progress {
+    width: 100%;
+    background: rgba(28, 28, 30, 0.92); /* Samakan dengan background notifikasi */
+    border-radius: 16px; /* Samakan dengan border-radius notifikasi */
+    padding: 14px 18px;
+    
+    /* Efek cahaya biru yang elegan */
+    box-shadow: 0 0 25px rgba(99, 102, 241, 0.25), 0 4px 15px rgba(0, 0, 0, 0.3);
+    
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Border tipis untuk detail */
+}
+
+.action-progress-label {
+    color: #E5E7EB; /* Warna abu-abu terang */
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.2px; /* Spasi huruf yang lebih lega */
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.action-progress-bar-bg {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    height: 10px; /* Dibuat sedikit lebih tebal */
+    overflow: hidden;
+}
+
+.action-progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 8px;
+    
+    /* Gradien biru yang modern */
+    background: linear-gradient(to right, #4F46E5, #818CF8);
+    
+    transition: width 0.1s linear;
+}
+
+/* Jangan lupa tambahkan keyframe untuk animasi pulse */
+@keyframes pulse {
+    0% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.02); }
+    100% { transform: translateX(-50%) scale(1); }
+}
